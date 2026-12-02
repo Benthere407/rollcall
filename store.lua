@@ -68,6 +68,11 @@ store.DEFAULT_CFG = {
     call_next  = true,      -- Next also posts who is up
     pops_each  = 1,         -- how many pops each person gets; the order goes round until everyone has them
     ui_scale   = 1,
+    widget_show = true,     -- the dice widget is on screen
+    widget_open = false,    -- the dice widget shows the pop order
+    widget_x    = 40,       -- where the dice widget is (screen pixels)
+    widget_y    = 300,
+    widget_scale = 1,       -- the dice widget's size (drag its corner triangle)
 };
 
 store.char = nil;   -- the character this was loaded for

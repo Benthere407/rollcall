@@ -30,6 +30,20 @@ Roll call for a pop order, in Vanacore-style windows (vcmenu).
    While rolls are open, a roll is needed and they go in by roll.
 7. **Post order**, **Sort by roll** (puts it back in roll order), **Reset pops** (everyone back to 0), **Clear**.
 
+## Dice widget
+
+Two small dice float on screen (shown by default; Settings or `/rc dice` to show / hide it).
+
+- **Click** the dice to show or hide the pop order under it (#, name, roll, pops). The person up next has
+  the accent bar.
+- In the list, as on the Pop Order page: **− / +** change someone's pops, the **arrows** move them up or down,
+  and **x** removes them (while rolls are open, only x).
+- **Drag the triangle** in the bottom-right corner to make the widget bigger or smaller (60%-200%);
+  right-click it for 100%. The **< 100% >** box at the top does the same in steps of 5%.
+- While rolls are open the dice turn gold and tumble and the list shows the live rolls with the seconds left.
+- **Drag** the dice to move it; it remembers where it was.
+- **Right-click** the dice: Open Roll Call, Start / Stop rolls, Call up, Next, Back, Post order, Hide the dice.
+
 ## History
 
 The last 25 roll calls: **Use this order** makes one the pop order again; **Post it** posts it; **Delete**.
@@ -53,5 +67,6 @@ and the opening / closing messages (`%d` = the seconds).
     /rc move <name> <spot>          move someone
     /rc sort | reset | clear        by roll | un-pop everyone | empty
     /rc history | settings          open a page
+    /rc dice [show|hide|open|close] the dice widget (open / close = its list)
 
 Saved in `config/addons/rollcall/<Character>.json` (settings, pop order, history).

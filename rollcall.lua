@@ -1,6 +1,6 @@
 addon.name    = 'rollcall';
 addon.author  = 'Benthere';
-addon.version = '1.0.0';
+addon.version = '1.3.0';
 addon.desc    = 'Roll call for a pop order: "Start your rolls", a timer, every /random recorded highest first, then call people up as they pop.';
 
 require('common');
@@ -8,6 +8,7 @@ local chat  = require('chat');
 local store = require('store');
 local roll  = require('roll');
 local ui    = require('ui');
+local widget = require('widget');
 
 local ready = false;      -- the character's file is loaded
 
@@ -17,6 +18,7 @@ local function try_ready()
     if name == nil then return false; end
     if store.load_char(name) then
         ui.init();
+        widget.open_main = function () ui.toggle('order'); end
         ready = true;
     end
     return ready;
@@ -37,6 +39,7 @@ ashita.events.register('d3d_present', 'rollcall_present', function ()
     if not try_ready() then return; end
     roll.tick();
     ui.render();
+    widget.render();
 end);
 
 ashita.events.register('text_in', 'rollcall_text_in', function (e)
@@ -47,7 +50,7 @@ end);
 
 local function help()
     roll.say('/rc  - open the window.   /rc start [sec]  - open rolls.   /rc stop | cancel   /rc post [p|l|l2|s|sh]');
-    roll.say('/rc call | next | back   /rc pops <n>   /rc count <name> <n>   /rc add <name> [roll] [spot]   /rc remove <name>   /rc move <name> <spot>   /rc sort | reset | clear');
+    roll.say('/rc call | next | back   /rc pops <n>   /rc count <name> <n>   /rc add <name> [roll] [spot]   /rc remove <name>   /rc move <name> <spot>   /rc sort | reset | clear   /rc dice [show|hide|open|close]');
 end
 
 ashita.events.register('command', 'rollcall_command', function (e)
@@ -105,6 +108,15 @@ ashita.events.register('command', 'rollcall_command', function (e)
         else roll.warn('/rc count <name> <number>'); end
     elseif sub == 'clear' then
         roll.clear(); roll.say('Pop order cleared.');
+    elseif sub == 'dice' or sub == 'widget' then
+        local a = (args[3] or ''):lower();
+        local cfg = store.me.cfg;
+        if a == 'show' or a == 'on' then widget.set_shown(true);
+        elseif a == 'hide' or a == 'off' then widget.set_shown(false);
+        elseif a == 'open' or a == 'expand' then cfg.widget_show, cfg.widget_open = true, true; store.save();
+        elseif a == 'close' or a == 'collapse' then cfg.widget_open = false; store.save();
+        else widget.toggle(); end
+        roll.say(cfg.widget_show and 'Dice widget shown (click it for the pop order).' or 'Dice widget hidden (/rc dice to show it).');
     elseif sub == 'history' then
         ui.toggle('history');
     elseif sub == 'settings' then

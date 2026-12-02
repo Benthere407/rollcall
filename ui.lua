@@ -365,6 +365,11 @@ local function page_settings()
     v = vc.slider('popseach', roll.goal(), 1, 10, 1, '%d', 150);
     if v then cfg.pops_each = math.floor(v); changed = true; end
 
+    vc.section('DICE WIDGET');
+    v = vc.switch_row('dice', 'Show the dice widget (click it for the pop order)', cfg.widget_show);
+    if v ~= nil then cfg.widget_show = v; changed = true; end
+    vc.note('Drag the dice to move it. Right-click it for Call up, Next, Post order and more.');
+
     vc.section('MESSAGES');
     vc.label_row('When rolls open', 330);
     if input('##start_msg', buf_start, 330, 'Start your rolls!', 120) then cfg.start_msg = buf_start[1]; changed = true; end
@@ -401,6 +406,7 @@ local function page_help()
     vc.stat('/rc remove <name>', 'take someone out', C.text, W);
     vc.stat('/rc move <name> <spot>', 'move someone', C.text, W);
     vc.stat('/rc sort | reset | clear', 'by roll | un-pop everyone | empty', C.text, W);
+    vc.stat('/rc dice [show|hide]', 'the dice widget (open / close the list)', C.text, W);
 end
 
 --------------------------------------------------------------------------------
